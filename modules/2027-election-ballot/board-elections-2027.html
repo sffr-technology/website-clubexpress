@@ -388,6 +388,9 @@
       .sffr-election-footer-inner { grid-template-columns: 1fr; }
       .sffr-election-footer .sffr-election-button { justify-self: start; }
     }
+    .sffr-election-nominees { width: 100%; border-collapse: collapse; }
+    .sffr-election-nominees th, .sffr-election-nominees td { padding: .7em; text-align: left; border-bottom: 1px solid #ded9e7; }
+    .sffr-election-nominees thead { background: #f3eff8; }
     @media (max-width: 520px) {
       .sffr-election-hero-actions,
       .sffr-election-button { width: 100%; }
@@ -412,7 +415,7 @@
         <div class="sffr-election-hero-actions">
           <a class="sffr-election-button" href="mailto:elections@sffr.org?subject=2027%20SFFR%20Board%20Nomination">Nominate yourself for the Board</a>
           <a class="sffr-election-button sffr-election-button--secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSc5TTehs-Nz45BGZIrTi7aF7n38W23zJeIh-ZQoUIivygR5Tg/viewform?usp=header" target="_blank" rel="noopener">Nominate a Pride Run beneficiary</a>
-          <a class="sffr-election-button sffr-election-button--secondary" href="https://docs.google.com/document/d/1DRF0_-sr_uZz7K6GKuNq5ATAZoL69qJw2nXs_ZCb5Nw/edit?usp=sharing" target="_blank" rel="noopener">View current nominees</a>
+          <a class="sffr-election-button sffr-election-button--secondary" href="#sffr-board-nominees">View current nominees</a>
         </div>
         <div class="sffr-election-email-callout" role="note" aria-label="SFFR Elections email address">
           <span>Board nominations and election questions</span>
@@ -428,6 +431,24 @@
     </header>
 
     <main class="sffr-election-main sffr-election-inner">
+      <section class="sffr-election-section" aria-labelledby="sffr-board-nominees">
+        <div class="sffr-election-heading">
+          <h2 id="sffr-board-nominees">2027 Board nominees</h2>
+        </div>
+        <table class="sffr-election-nominees" aria-labelledby="sffr-board-nominees">
+          <thead><tr><th scope="col">Board position</th><th scope="col">Nominee</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">President</th><td>Nick Messing</td></tr>
+            <tr><th scope="row">Vice President</th><td>Andy Doyle</td></tr>
+            <tr><th scope="row">Treasurer</th><td>Michael Dandy</td></tr>
+            <tr><th scope="row">Secretary</th><td>Michael Cavallaro Park</td></tr>
+            <tr><th scope="row">Director of Technology</th><td>Chidu Nadig</td></tr>
+            <tr><th scope="row">Officer at Large</th><td>Sheila Repeta</td></tr>
+            <tr><th scope="row">Team Captain</th><td>Ryan Susa</td></tr>
+          </tbody>
+        </table>
+      </section>
+
       <section class="sffr-election-section" aria-labelledby="sffr-election-nominate">
         <div class="sffr-election-heading">
           <p class="sffr-election-label">Get involved</p>
@@ -441,7 +462,7 @@
             <p>Email <strong>elections@sffr.org</strong> and identify the position for which you plan to run. You can review the responsibilities of each role below and see the current list of nominees before deciding.</p>
             <div class="sffr-election-path-actions">
               <a class="sffr-election-button" href="mailto:elections@sffr.org?subject=2027%20SFFR%20Board%20Nomination">Email SFFR Elections</a>
-              <a class="sffr-election-button" href="https://docs.google.com/document/d/1DRF0_-sr_uZz7K6GKuNq5ATAZoL69qJw2nXs_ZCb5Nw/edit?usp=sharing" target="_blank" rel="noopener">View current nominees</a>
+              <a class="sffr-election-button" href="#sffr-board-nominees">View current nominees</a>
             </div>
           </article>
           <article class="sffr-election-path">
