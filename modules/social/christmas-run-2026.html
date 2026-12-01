@@ -1,10 +1,7 @@
 <!--
   SFFR CHRISTMAS RUN 2026
   Recommended ClubExpress quick link: sffr.org/christmas
-  Future assets:
-  - assets/social/christmas-run-2026.jpg
-  - assets/social/christmas-run-strava-3-mile-2026.jpg
-  - assets/social/christmas-run-strava-5-mile-2026.jpg
+  Future hero photo: assets/social/christmas-run-2026.jpg
   Paste this entire fragment into the ClubExpress HTML editor.
 -->
 <style>
@@ -55,10 +52,11 @@
     .sffr-christmas-plan-card p{color:var(--muted);font-size:14px;margin:0}
     .sffr-christmas-routes-wrap{background:var(--cream-deep);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
     .sffr-christmas-routes{padding:clamp(58px,8vw,88px) 22px}
-    .sffr-christmas-route-grid{display:grid;gap:25px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sffr-christmas-route-card summary{cursor:pointer;margin:16px 0 8px}
+    .sffr-christmas-route-card iframe{border:0;width:100%;height:min(600px,75vh);display:block}
     .sffr-christmas-route-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 9px 25px rgba(16,61,46,.08);overflow:hidden}
     .sffr-christmas-route-card>a{display:block;text-decoration:none!important}
-    .sffr-christmas-route-card img{aspect-ratio:16/10;background:linear-gradient(135deg,#edf4ef,#dae7dd);color:var(--muted);display:block;min-height:250px;object-fit:cover;width:100%}
+    .sffr-christmas-route-card img{height:auto;background:linear-gradient(135deg,#edf4ef,#dae7dd);color:var(--muted);display:block;width:100%}
     .sffr-christmas-route-content{padding:23px}
     .sffr-christmas-route-tag{color:var(--red-dark);display:block;font-size:11px;font-weight:800;letter-spacing:.11em;margin-bottom:7px;text-transform:uppercase}
     .sffr-christmas-route-card:nth-child(2) .sffr-christmas-route-tag{color:var(--evergreen)}
@@ -72,7 +70,7 @@
     .sffr-christmas-footer p{margin:0}
     @media(hover:hover){.sffr-christmas-button,.sffr-christmas-plan-card,.sffr-christmas-route-card,.sffr-christmas-photo,.sffr-christmas-date-card{transition:box-shadow .2s ease,transform .2s ease}.sffr-christmas-button:hover{transform:translateY(-1px)}.sffr-christmas-plan-card:hover,.sffr-christmas-route-card:hover{box-shadow:0 14px 32px rgba(16,61,46,.13);transform:translateY(-2px)}.sffr-christmas-photo:hover,.sffr-christmas-date-card:hover{transform:rotate(0)}}
     @media(max-width:800px){.sffr-christmas-hero-grid,.sffr-christmas-route-grid,.sffr-christmas-arrival{grid-template-columns:1fr}.sffr-christmas-visual{max-width:560px}.sffr-christmas-photo,.sffr-christmas-date-card{transform:none}.sffr-christmas-date-card{max-width:390px}.sffr-christmas-arrival .sffr-christmas-button{justify-self:start}.sffr-christmas-plan{grid-template-columns:1fr}}
-    @media(max-width:520px){.sffr-christmas-hero{padding:48px 18px}.sffr-christmas-section,.sffr-christmas-routes{padding-left:18px;padding-right:18px}.sffr-christmas-actions{align-items:stretch;flex-direction:column}.sffr-christmas-button{width:100%}.sffr-christmas-date-body strong{font-size:49px}.sffr-christmas-closure{padding-left:18px;padding-right:18px}.sffr-christmas-closure-card{align-items:start;grid-template-columns:1fr}.sffr-christmas-arrival .sffr-christmas-button{justify-self:stretch}.sffr-christmas-plan-card,.sffr-christmas-route-content{padding:22px}.sffr-christmas-route-card img{min-height:220px}}
+    @media(max-width:520px){.sffr-christmas-hero{padding:48px 18px}.sffr-christmas-section,.sffr-christmas-routes{padding-left:18px;padding-right:18px}.sffr-christmas-actions{align-items:stretch;flex-direction:column}.sffr-christmas-button{width:100%}.sffr-christmas-date-body strong{font-size:49px}.sffr-christmas-closure{padding-left:18px;padding-right:18px}.sffr-christmas-closure-card{align-items:start;grid-template-columns:1fr}.sffr-christmas-arrival .sffr-christmas-button{justify-self:stretch}.sffr-christmas-plan-card,.sffr-christmas-route-content{padding:22px}}
     @media(prefers-reduced-motion:reduce){.sffr-christmas-button,.sffr-christmas-plan-card,.sffr-christmas-route-card,.sffr-christmas-photo,.sffr-christmas-date-card{transition:none}}
 </style>
 
@@ -81,10 +79,10 @@
         <div class="sffr-christmas-inner sffr-christmas-hero-grid">
             <div>
                 <p class="sffr-christmas-eyebrow">Christmas Day 2026</p>
-                <h1>Make Christmas morning merry.</h1>
-                <p class="sffr-christmas-hero-copy">If you are looking for company on Christmas morning, spend part of the holiday with SF FrontRunners. Join us for a run through Golden Gate Park and stay afterward for a casual post-run hang.</p>
+                <h1>SFFR Christmas Morning Run</h1>
+                <p class="sffr-christmas-hero-copy">Join SF FrontRunners for a group run through Golden Gate Park on Friday, December 25. All paces are welcome.</p>
                 <div class="sffr-christmas-actions">
-                    <a class="sffr-christmas-button" href="https://www.google.com/maps/search/?api=1&amp;query=McLaren+Lodge+Golden+Gate+Park+San+Francisco+CA" target="_blank" rel="noopener">Get directions</a>
+                    <a class="sffr-christmas-button" href="https://www.google.com/maps/search/?api=1&amp;query=McLaren+Lodge+501+Stanyan+St+San+Francisco+CA" target="_blank" rel="noopener">Get directions</a>
                     <a class="sffr-christmas-button sffr-christmas-button-alt" href="#christmas-plan">See the plan</a>
                 </div>
             </div>
@@ -101,7 +99,7 @@
                         <span>December</span>
                         <strong>25</strong>
                         <p><b>10:00 AM</b></p>
-                        <p>In front of McLaren Lodge<br>Golden Gate Park</p>
+                        <p>In front of McLaren Lodge<br>501 Stanyan St, San Francisco</p>
                     </div>
                 </aside>
             </div>
@@ -110,49 +108,48 @@
 
     <section class="sffr-christmas-closure-wrap" aria-label="Christmas Eve schedule notice">
         <div class="sffr-christmas-closure">
-            <div class="sffr-christmas-closure-card"><span class="sffr-christmas-closure-icon" aria-hidden="true">🔔</span><div><strong>No Thursday evening run on Christmas Eve</strong><p>The regularly scheduled Thursday evening run will not take place on December 24. Join us the following morning for the Christmas Day run instead.</p></div></div>
+            <div class="sffr-christmas-closure-card"><span class="sffr-christmas-closure-icon" aria-hidden="true">🔔</span><div><strong>No Thursday evening run on Christmas Eve</strong><p>The group will meet on Friday morning, December 25.</p></div></div>
         </div>
     </section>
 
     <section class="sffr-christmas-section" id="christmas-plan">
         <div class="sffr-christmas-heading">
-            <p class="sffr-christmas-label">Our Christmas morning</p>
-            <h2>A simple plan for a festive start</h2>
-            <p>Come for the run, the company, or both. Everyone who wants to share part of Christmas Day with the club is welcome.</p>
+            <h2>Run details</h2>
         </div>
         <div class="sffr-christmas-plan">
-            <article class="sffr-christmas-plan-card"><span class="sffr-christmas-plan-icon" aria-hidden="true">📍</span><h3>Meet at 10:00 AM</h3><p>Find the group in front of McLaren Lodge at the east end of Golden Gate Park.</p></article>
-            <article class="sffr-christmas-plan-card"><span class="sffr-christmas-plan-icon" aria-hidden="true">🏃</span><h3>Choose your distance</h3><p>Head into the park with the group for either a 3-mile or 5-mile Christmas run.</p></article>
-            <article class="sffr-christmas-plan-card"><span class="sffr-christmas-plan-icon" aria-hidden="true">☕</span><h3>Stay and hang out</h3><p>Stick around after the run for an easygoing holiday hang with fellow FrontRunners.</p></article>
+            <article class="sffr-christmas-plan-card"><span class="sffr-christmas-plan-icon" aria-hidden="true">📍</span><h3>Meet at 10:00 AM</h3><p>Find the group in front of McLaren Lodge at the east end of Golden Gate Park.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=McLaren+Lodge+501+Stanyan+St+San+Francisco+CA" target="_blank" rel="noopener">501 Stanyan St, San Francisco, CA</a></p></article>
+            <article class="sffr-christmas-plan-card"><span class="sffr-christmas-plan-icon" aria-hidden="true">🏃</span><h3>Run 4.3 miles</h3><p>The full route loops around Blue Heron Lake. Skip the lake loop for a shorter run of about 3 miles.</p></article>
+            <article class="sffr-christmas-plan-card"><span class="sffr-christmas-plan-icon" aria-hidden="true">☕</span><h3>After the run</h3><p>You’re welcome to stay and catch up with the group afterward.</p></article>
         </div>
     </section>
 
     <section class="sffr-christmas-routes-wrap">
         <div class="sffr-christmas-inner sffr-christmas-routes">
             <div class="sffr-christmas-heading">
-                <p class="sffr-christmas-label">Route options</p>
-                <h2>Choose Your Route</h2>
-                <p>Pick the distance that works for your Christmas morning. Both options begin with the group at McLaren Lodge.</p>
+                <h2>Route map</h2>
             </div>
-            <div class="sffr-christmas-route-grid">
-                <article class="sffr-christmas-route-card">
-                    <a href="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/christmas-run-strava-3-mile-2026.jpg" target="_blank" rel="noopener" aria-label="Open the full-size 3-mile Christmas route screenshot"><img src="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/christmas-run-strava-3-mile-2026.jpg" alt="Strava screenshot of the 3-mile Christmas run route"></a>
-                    <div class="sffr-christmas-route-content"><span class="sffr-christmas-route-tag">3 miles</span><h3>3 Mile Route</h3><p>A shorter option for anyone who wants more time for the rest of their Christmas Day.</p></div>
-                </article>
-                <article class="sffr-christmas-route-card">
-                    <a href="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/christmas-run-strava-5-mile-2026.jpg" target="_blank" rel="noopener" aria-label="Open the full-size 5-mile Christmas route screenshot"><img src="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/christmas-run-strava-5-mile-2026.jpg" alt="Strava screenshot of the 5-mile Christmas run route"></a>
-                    <div class="sffr-christmas-route-content"><span class="sffr-christmas-route-tag">5 miles</span><h3>5 Mile Route</h3><p>A longer option for runners who want a few more miles through Golden Gate Park.</p></div>
-                </article>
-            </div>
+            <article class="sffr-christmas-route-card">
+                <a href="https://www.strava.com/routes/3560778443038634728" target="_blank" rel="noopener">
+                    <img src="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/JTBKQFF7VMDKTWQ7CIZAE747MR2ZHYIHIH6PJS6J55IAC67N73AOSPQD47CHFUMEZPAL65HXA7SKS3JBXGJJHWYYJ4I25ATM4A4GPU5JH3YQ7DMQCZERB4C62C3AQLTBSFN3TZOTVGT6KCKVJHZNS2GEPUJSB4W6EJI4AY3P76OFRGK5ZZAHIJCSKTI3T7UCXM======" width="1200" height="630" loading="lazy" alt="Map of the 4.3-mile SFFR Thanksgiving &amp; Christmas Run in Golden Gate Park. Open the route on Strava.">
+                </a>
+                <div class="sffr-christmas-route-content">
+                    <h3>SFFR Thanksgiving &amp; Christmas Run · 4.3 miles</h3>
+                    <p><a href="https://www.strava.com/routes/3560778443038634728" target="_blank" rel="noopener">Open the route on Strava</a></p>
+                    <details>
+                        <summary>Explore the map and watch the 3D Flyover</summary>
+                        <iframe src="https://strava-embeds.com/route/3560778443038634728" title="Interactive map and 3D Flyover of the SFFR Thanksgiving and Christmas Run" loading="lazy" allowfullscreen></iframe>
+                    </details>
+                </div>
+            </article>
         </div>
     </section>
 
     <section class="sffr-christmas-section">
         <div class="sffr-christmas-arrival">
-            <div><h2>We’ll meet you at McLaren Lodge</h2><p>Friday, December 25 at 10:00 AM in front of the lodge in Golden Gate Park.</p></div>
-            <a class="sffr-christmas-button" href="https://www.google.com/maps/search/?api=1&amp;query=McLaren+Lodge+Golden+Gate+Park+San+Francisco+CA" target="_blank" rel="noopener">Open the map</a>
+            <div><h2>McLaren Lodge</h2><p>Friday, December 25 at 10:00 AM at 501 Stanyan St, San Francisco.</p></div>
+            <a class="sffr-christmas-button" href="https://www.google.com/maps/search/?api=1&amp;query=McLaren+Lodge+501+Stanyan+St+San+Francisco+CA" target="_blank" rel="noopener">Open the map</a>
         </div>
     </section>
 
-    <footer class="sffr-christmas-footer"><p>All faces. All paces. All are welcome.</p></footer>
+    <footer class="sffr-christmas-footer"><p>San Francisco FrontRunners</p></footer>
 </div>
