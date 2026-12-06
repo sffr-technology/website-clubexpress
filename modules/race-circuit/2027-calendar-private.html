@@ -1,0 +1,460 @@
+<!--
+  SFFR 2027 RACE CALENDAR
+  Paste this entire file into the ClubExpress HTML editor.
+-->
+<style>
+    .sffr-race-calendar,
+    .sffr-race-calendar * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    .sffr-race-calendar {
+    --ink: #28242f;
+    --muted: #6b6572;
+    --purple: #4b2e83;
+    --purple-dark: #2f1958;
+    --purple-soft: #f3eef9;
+    --gold: #f2b63d;
+    --gold-soft: #fff6dd;
+    --coral: #e96e5f;
+    --green: #2f7a5c;
+    --paper: #fffdf8;
+    --line: #e1d9e8;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow: hidden;
+    }
+    .sffr-race-calendar a { color: inherit; }
+    .sffr-rc-hero {
+    background:
+    radial-gradient(circle at 89% 17%, rgba(242,182,61,.25) 0 100px, transparent 101px),
+    radial-gradient(circle at 78% 83%, rgba(255,255,255,.08) 0 155px, transparent 156px),
+    linear-gradient(135deg, var(--purple-dark), var(--purple));
+    color: #fff;
+    padding: clamp(56px, 8vw, 100px) 24px;
+    }
+    .sffr-rc-hero-inner { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr) 310px; margin: auto; max-width: 1160px; }
+    .sffr-rc-eyebrow, .sffr-rc-label { color: #f8d67e; font-size: 13px; font-weight: 800; letter-spacing: .15em; margin: 0 0 14px; text-transform: uppercase; }
+    .sffr-rc-hero h1 { color: #fff; font-size: clamp(44px, 7vw, 76px); letter-spacing: -.045em; line-height: 1; margin: 0 0 22px; max-width: 800px; }
+    .sffr-rc-hero-copy { color: rgba(255,255,255,.84); font-size: clamp(18px, 2vw, 21px); line-height: 1.6; margin: 0; max-width: 720px; }
+    .sffr-rc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .sffr-rc-button { border: 2px solid #fff; border-radius: 999px; display: inline-block; font-size: 14px; font-weight: 800; padding: 12px 19px; text-decoration: none; }
+    .sffr-rc-button-primary { background: #fff; color: var(--purple-dark) !important; }
+    .sffr-rc-button-secondary { color: #fff !important; }
+    .sffr-rc-hero-card { align-self: end; background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 27px; }
+    .sffr-rc-hero-card b { color: #fff; display: block; font-size: 64px; letter-spacing: -.05em; line-height: .9; }
+    .sffr-rc-hero-card strong { color: #fff; display: block; font-size: 19px; margin-top: 12px; }
+    .sffr-rc-hero-card p { color: rgba(255,255,255,.72); font-size: 14px; line-height: 1.6; margin: 8px 0 0; }
+    .sffr-rc-month-nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .sffr-rc-month-nav-inner { align-items: center; display: flex; gap: 8px; margin: auto; max-width: 1160px; overflow-x: auto; padding: 14px 24px; scrollbar-width: none; }
+    .sffr-rc-month-nav-inner::-webkit-scrollbar { display: none; }
+    .sffr-rc-month-nav span { color: var(--muted); flex: 0 0 auto; font-size: 12px; font-weight: 800; letter-spacing: .1em; margin-right: 6px; text-transform: uppercase; }
+    .sffr-rc-month-nav a { background: var(--purple-soft); border-radius: 999px; color: var(--purple) !important; flex: 0 0 auto; font-size: 13px; font-weight: 800; padding: 7px 12px; text-decoration: none; }
+    .sffr-rc-intro { align-items: end; display: grid; gap: 50px; grid-template-columns: 1fr 1fr; margin: auto; max-width: 1160px; padding: clamp(60px, 8vw, 92px) 24px 44px; }
+    .sffr-rc-label { color: var(--purple); }
+    .sffr-rc-intro h2, .sffr-rc-next-heading h2 { color: var(--purple-dark); font-size: clamp(32px, 5vw, 49px); letter-spacing: -.035em; line-height: 1.08; margin: 0; }
+    .sffr-rc-intro > p { color: var(--muted); font-size: 18px; line-height: 1.75; margin: 0; }
+    .sffr-rc-calendar { margin: auto; max-width: 1160px; padding: 0 24px 96px; }
+    .sffr-rc-month { scroll-margin-top: 85px; }
+    .sffr-rc-month-heading { align-items: baseline; border-bottom: 2px solid var(--purple-dark); display: grid; gap: 12px; grid-template-columns: auto 1fr auto; margin: 34px 0 18px; padding-bottom: 12px; }
+    .sffr-rc-month-heading p { color: var(--coral); font-size: 12px; font-weight: 800; letter-spacing: .12em; margin: 0; }
+    .sffr-rc-month-heading h2 { color: var(--purple-dark); font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; margin: 0; }
+    .sffr-rc-month-heading span { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .sffr-rc-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sffr-rc-card { background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 6px 18px rgba(48,28,91,.06); color:inherit!important; cursor:pointer; display:grid; grid-template-columns:76px 1fr; min-height:148px; overflow:hidden; text-decoration:none!important; }
+    .sffr-rc-card:focus-visible { outline:3px solid var(--purple); outline-offset:3px; }
+    .sffr-rc-date { align-items: center; background: var(--purple-soft); border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: 18px 10px; text-align: center; }
+    .sffr-rc-date span { color: var(--purple); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .sffr-rc-date strong { color: var(--purple-dark); font-size: 29px; letter-spacing: -.04em; line-height: 1; margin-top: 8px; }
+    .sffr-rc-body { display: flex; flex-direction: column; justify-content:center; padding: 17px 19px; }
+    .sffr-rc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .sffr-rc-distance, .sffr-rc-type { border-radius: 999px; display: inline-block; font-size: 11px; font-weight: 800; padding: 5px 9px; }
+    .sffr-rc-distance { background: #edf7f2; color: var(--green); }
+    .sffr-rc-type { background: var(--gold-soft); color: #7b5712; }
+    .sffr-rc-body h3 { color: var(--purple-dark); font-size: 19px; letter-spacing: -.02em; line-height: 1.25; margin: 10px 0 8px; }
+    .sffr-rc-promo { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+    .sffr-rc-promo span { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .sffr-rc-promo code { background: var(--gold-soft); border: 1px dashed #d6a233; border-radius: 6px; color: #65460b; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 800; padding: 4px 7px; }
+    .sffr-rc-note { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
+    .sffr-rc-next { background: var(--purple-soft); padding: clamp(60px, 8vw, 92px) 24px; }
+    .sffr-rc-next-heading, .sffr-rc-next-grid { margin-left: auto; margin-right: auto; max-width: 1160px; }
+    .sffr-rc-next-heading { margin-bottom: 32px; }
+    .sffr-rc-next-grid { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); }
+    .sffr-rc-next-grid a { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-decoration: none; }
+    .sffr-rc-next-grid span { color: var(--coral); display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; margin-bottom: 28px; }
+    .sffr-rc-next-grid strong { color: var(--purple-dark); display: block; font-size: 18px; line-height: 1.3; }
+    .sffr-rc-next-grid p { color: var(--muted); font-size: 13px; line-height: 1.55; margin: 9px 0 0; }
+    .sffr-rc-footer { background: var(--purple-dark); color: rgba(255,255,255,.74); font-size: 13px; padding: 28px 24px; text-align: center; }
+    .sffr-rc-footer p { margin: auto; max-width: 900px; }
+    @media (hover: hover) {
+    .sffr-rc-card, .sffr-rc-next-grid a, .sffr-rc-button, .sffr-rc-month-nav a { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .sffr-rc-card:hover { box-shadow: 0 16px 34px rgba(48,28,91,.12); transform: translateY(-2px); }
+    .sffr-rc-next-grid a:hover { box-shadow: 0 12px 28px rgba(48,28,91,.11); transform: translateY(-2px); }
+    .sffr-rc-button:hover { transform: translateY(-1px); }
+    .sffr-rc-month-nav a:hover { background: #e8ddf4; }
+    }
+    @media (max-width: 880px) {
+    .sffr-rc-hero-inner { grid-template-columns: 1fr; }
+    .sffr-rc-hero-card { max-width: 420px; }
+    .sffr-rc-intro { grid-template-columns: 1fr; gap: 18px; }
+    .sffr-rc-discount-summary { border-bottom: 1px solid #eed391; border-right: 0; }
+    .sffr-rc-next-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+    .sffr-rc-hero { padding-left: 20px; padding-right: 20px; }
+    .sffr-rc-hero-card { display: none; }
+    .sffr-rc-intro, .sffr-rc-calendar { padding-left: 16px; padding-right: 16px; }
+    .sffr-rc-grid { grid-template-columns: 1fr; }
+    .sffr-rc-card { grid-template-columns:68px 1fr; min-height:136px; }
+    .sffr-rc-date strong { font-size: 25px; }
+    .sffr-rc-body { padding: 20px; }
+    .sffr-rc-month-heading { grid-template-columns: auto 1fr; }
+    .sffr-rc-month-heading > span { display: none; }
+    .sffr-rc-next-grid { grid-template-columns: 1fr; }
+    .sffr-rc-next-grid span { margin-bottom: 16px; }
+    .sffr-rc-discount-rates { grid-template-columns: 1fr; }
+    }
+</style>
+<div class="sffr-race-calendar">
+    <section class="sffr-rc-hero">
+        <div class="sffr-rc-hero-inner">
+            <div>
+                <p class="sffr-rc-eyebrow">SFFR Race Circuit</p>
+                <h1>2027 SFFR Race Calendar</h1>
+                <p class="sffr-rc-hero-copy">Choose your next start line, find an SFFR discount, and race with teammates throughout the year.</p>
+                <div class="sffr-rc-actions">
+                    <a class="sffr-rc-button sffr-rc-button-primary" href="#sffr-rc-calendar">Explore the calendar</a>
+                    <a class="sffr-rc-button sffr-rc-button-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSehVlurhGq8oH5XJF5tikt6xEEDjLlSEyLiag155Pb_qfzu-A/viewform" target="_blank" rel="noopener">Submit a completed race</a>
+                </div>
+            </div>
+            <aside class="sffr-rc-hero-card">
+                <b>26</b>
+                <strong>races on the calendar</strong>
+                <p>Road, trail, and Pride races from January through December.</p>
+            </aside>
+        </div>
+    </section>
+    <nav class="sffr-rc-month-nav" aria-label="Jump to month">
+        <div class="sffr-rc-month-nav-inner">
+            <span>Jump to</span>
+            <a href="#sffr-january">Jan</a><a href="#sffr-february">Feb</a><a href="#sffr-march">Mar</a><a href="#sffr-april">Apr</a><a href="#sffr-may">May</a><a href="#sffr-june">Jun</a><a href="#sffr-july">Jul</a><a href="#sffr-august">Aug</a><a href="#sffr-september">Sep</a><a href="#sffr-october">Oct</a><a href="#sffr-november">Nov</a><a href="#sffr-december">Dec</a>
+        </div>
+    </nav>
+    <section class="sffr-rc-intro">
+        <div>
+            <p class="sffr-rc-label">Find your next race</p>
+            <h2>A season built for every kind of runner</h2>
+        </div>
+        <p>From local 5Ks to destination marathons, the Race Circuit is a reason to set goals, show up together, and celebrate every finish. Dates marked TBD are awaiting confirmation from the organizer.</p>
+    </section>
+    <section class="sffr-rc-calendar" id="sffr-rc-calendar">
+        <section class="sffr-rc-month" id="sffr-january">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>January</h2><span>1 race</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://www.letsdothis.com/us/o/180413/checkout/ticket?eventId=268572&amp;utm_source=reserved_entry&amp;occurrenceId=21111177622&amp;reservationCode=re_197j07owa3uo" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Jan</span><strong>10</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">5K, 10K, 15K</span></div>
+                        <h3>Sketchers Hot Chocolate Run</h3>
+                        <p>San Francisco, CA</p>
+                        <p>15K is equivalent to 10K points</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>Discount applied through this registration link.</code></p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-february">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>February</h2><span>1 race</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://sanfranciscohalfmarathon.org" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Feb</span><strong>7</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Half, 5K</span></div>
+                        <h3>San Francisco Half Marathon</h3>
+                        <p>San Francisco, CA</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>SFFR (10% off)</code></p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-march">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>March</h2><span>3 races</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://www.ymcasf.org/event/49th-annual-cchp-lunar-new-year-run/" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Mar</span><strong>7</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">10K, 5K, virtual</span></div>
+                        <h3>YMCA Chinatown's Lunar New Year Run</h3>
+                        <p>San Francisco, CA</p>
+                    </div>
+                </a>
+                <a href="https://napavalleymarathon.org" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Mar</span><strong>7</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Full, Half, 5K</span></div>
+                        <h3>Napa Valley Marathon</h3>
+                        <p>Napa Valley, CA</p>
+                        <p>Full marathon sold out.</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>SFFR (10% off)</code></p>
+                    </div>
+                </a>
+                <a href="https://oaklandmarathon.com" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Mar</span><strong>21</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Full, Half, 10K, 5K, virtual</span></div>
+                        <h3>Oakland Marathon</h3>
+                        <p>Oakland, CA</p>
+                        <p>First 25 registered people gets the discount. Must be redeemed before March 20 11:59PM PST</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>OM27SFFR (15% off)</code></p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-april">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>April</h2><span>3 races</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://raceroster.com/events/2027/138282/airport-runway-run-at-san-carlos-airport" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Apr</span><strong>4</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">10K, 5K</span></div>
+                        <h3>Airport Runway Run</h3>
+                        <p>San Carlos, CA</p>
+                    </div>
+                </a>
+                <a href="https://raceroster.com/events/2027/141034/2027-romancing-the-island-half-marathon-and-10k/register?promo_code=FRONTRUN" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Apr</span><strong>10</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Half, 10K</span></div>
+                        <h3>Romancing the Island</h3>
+                        <p>Angel Island, CA</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>Discount applied through this registration link.</code></p>
+                    </div>
+                </a>
+                <a href="https://impalaracingteam.org/impala-stampede" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Apr</span><strong>18</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">5K</span></div>
+                        <h3>Impala Stampede 5K</h3>
+                        <p>San Francisco, CA</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>FRONTRUNNERS5 ($5 off)</code></p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-may">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>May</h2><span>3 races</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://baybridgehalf.com/" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>May</span><strong>2</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Half, 5K</span></div>
+                        <h3>Bay Bridge Half Marathon</h3>
+                        <p>Oakland, CA</p>
+                    </div>
+                </a>
+                <a href="https://baytobreakers.com/" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>May</span><strong>16</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">15K, 12K</span></div>
+                        <h3>Bay to Breakers</h3>
+                        <p>San Francisco, CA</p>
+                        <p>12K and 15K equivalent to 10K points</p>
+                    </div>
+                </a>
+                <article class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>May</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">5K</span></div>
+                        <h3>Riverside FrontRunners and Walkers Pride Run</h3>
+                        <p>Riverside, CA</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-june">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>June</h2><span>4 races</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://runsignup.com/Race/CA/Oakland/RunningisMyHigh" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Jun</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">5K, 10K</span></div>
+                        <h3>Running Is My High</h3>
+                        <p>Oakland, CA</p>
+                        <p>Code is valid for the first 20 registrants</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>SFFRONTRUNNERS27 ($5 off)</code></p>
+                    </div>
+                </a>
+                <a href="https://runsignup.com/Race/CA/Sacramento/SacramentoPrideRun" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Jun</span><strong>12</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">5K</span></div>
+                        <h3>Sacramento Front Runners Pride Run</h3>
+                        <p>Sacramento, CA</p>
+                    </div>
+                </a>
+                <a href="https://www.dipsea.org/index.php" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Jun</span><strong>13</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">7.4 miles trail run</span></div>
+                        <h3>The Dipsea Race</h3>
+                        <p>Mill Valley, CA</p>
+                        <p>7.4 miles is equivalent to 10K points</p>
+                    </div>
+                </a>
+                <a href="https://sffr.org/priderun" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Jun</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">10K, 5K, virtual</span></div>
+                        <h3>SFFR Pride Run</h3>
+                        <p>San Francisco, CA</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-july">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>July</h2><span>1 race</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://www.thesfmarathon.com/" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Jul</span><strong>24–25</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Ultra, Full, Half, 10K, 5K, virtual</span></div>
+                        <h3>San Francisco Marathon</h3>
+                        <p>San Francisco, CA</p>
+                        <p>Ultra is equivalent to 2 full marathon points</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-august">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>August</h2><span>1 race</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://www.letsdothis.com/us/o/180413/checkout/ticket?eventId=268528&amp;utm_source=reserved_entry&amp;occurrenceId=21111177595&amp;reservationCode=re_pfffz4j9rr39" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Aug</span><strong>21–22</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Full, Half, 10K, 5K, virtual</span></div>
+                        <h3>Santa Rosa Marathon</h3>
+                        <p>Santa Rosa, CA</p>
+                        <p class="sffr-rc-promo"><span>Member discount</span><code>Discount applied through this registration link.</code></p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-september">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>September</h2><span>1 race</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://www.sfaloharun.org" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Sep</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">10K, 5K</span></div>
+                        <h3>San Francisco Aloha Run</h3>
+                        <p>San Francisco, CA</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-october">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>October</h2><span>1 race</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://eastbayfrontrunners.org/pride-run" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Oct</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">10K, 5K, Virtual</span></div>
+                        <h3>East Bay Front Runners Pride Run</h3>
+                        <p>Oakland, CA</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-november">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>November</h2><span>4 races</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://www.goldengatehalf.com" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Nov</span><strong>7</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Half, 5K</span></div>
+                        <h3>Golden Gate Half Marathon</h3>
+                        <p>San Francisco, CA</p>
+                    </div>
+                </a>
+                <a href="https://www.palmspringspriderun.com" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Nov</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">5K, virtual</span></div>
+                        <h3>Palm Springs Pride Run</h3>
+                        <p>Palm Springs, CA</p>
+                    </div>
+                </a>
+                <a href="https://www.montereybayhalfmarathon.org/" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Nov</span><strong>13–14</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Half, 5K</span></div>
+                        <h3>Monterey Bay Half Marathon</h3>
+                        <p>Monterey Bay, CA</p>
+                    </div>
+                </a>
+                <a href="https://berkeleyhalfmarathon.com" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Nov</span><strong>14</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Half, 10K, 5K, virtual</span></div>
+                        <h3>Berkeley Half Marathon</h3>
+                        <p>Berkeley, CA</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="sffr-rc-month" id="sffr-december">
+            <header class="sffr-rc-month-heading"><p>2027</p><h2>December</h2><span>3 races</span></header>
+            <div class="sffr-rc-grid">
+                <a href="https://runsra.org/california-international-marathon/" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Dec</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">Full</span></div>
+                        <h3>California International Marathon (CIM)</h3>
+                        <p>Sacramento, CA</p>
+                    </div>
+                </a>
+                <a href="https://santaskivvies.donordrive.com" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Dec</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">1 mile + Fundraise $100</span></div>
+                        <h3>San Francisco AIDS Foundation's Santa Skivvies</h3>
+                        <p>San Francisco, CA</p>
+                        <p>Must complete the run and raise $100 to get 5K point</p>
+                    </div>
+                </a>
+                <a href="https://www.westvalleytc.com/christmas-relays" target="_blank" rel="noopener" class="sffr-rc-card">
+                    <div class="sffr-rc-date"><span>Dec</span><strong>TBD</strong></div>
+                    <div class="sffr-rc-body">
+                        <div class="sffr-rc-tags"><span class="sffr-rc-distance">4.5 (counts as 5K)</span></div>
+                        <h3>Christmas Relay</h3>
+                        <p>San Francisco</p>
+                        <p>4.5 miles per person is equivalent to 5K point</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </section>
+    <section class="sffr-rc-next">
+        <div class="sffr-rc-next-heading">
+            <p class="sffr-rc-label">Keep your season moving</p>
+            <h2>Race, report, repeat</h2>
+        </div>
+        <div class="sffr-rc-next-grid">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSehVlurhGq8oH5XJF5tikt6xEEDjLlSEyLiag155Pb_qfzu-A/viewform" target="_blank" rel="noopener"><span>01</span><strong>Submit a completed race</strong>
+                <p>Send in your finish so your Race Circuit results can be recorded.</p>
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1-67J47lC6blysqZReGiZRP9C72CEESZwBlhxPptUfBI/gviz/tq?tqx=out:html&amp;gid=1053003550"><span>02</span><strong>Race Circuit leaderboard</strong>
+                <p>See current standings among SFFR members.</p>
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1-67J47lC6blysqZReGiZRP9C72CEESZwBlhxPptUfBI/gviz/tq?tqx=out:html&amp;gid=1674689553"><span>03</span><strong>Global leaderboard</strong>
+                <p>Follow results across the wider FrontRunner community.</p>
+            </a>
+            <a href="https://sffr.org/racefaq"><span>04</span><strong>Read the FAQs</strong>
+                <p>Learn how participation and race reporting work.</p>
+            </a>
+        </div>
+    </section>
+    <footer class="sffr-rc-footer">
+        <p>Race dates, distances, discounts, and registration status may change. Confirm details with the race organizer before registering.</p>
+    </footer>
+</div>
