@@ -1,0 +1,485 @@
+<!--
+  SFFR 2026 RACE CIRCUIT LEADERBOARD
+  Paste this entire file into the ClubExpress HTML editor for module 780336.
+
+  The iframe uses Google Visualization to display only the
+  "Race Circuit Leaderboard" tab from the public spreadsheet.
+-->
+<style>
+    .sffr-leaderboard,
+    .sffr-leaderboard * {
+    box-sizing: border-box;
+    }
+    .sffr-leaderboard {
+    --ink: #28242f;
+    --muted: #696370;
+    --purple: #4b2e83;
+    --purple-dark: #301c5b;
+    --purple-soft: #f2edf9;
+    --gold: #f2b63d;
+    --coral: #e96e5f;
+    --green: #2f7a5c;
+    --paper: #fffdf8;
+    --line: #ded6e7;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+    overflow: hidden;
+    }
+    .sffr-leaderboard a {
+    color: var(--purple);
+    }
+    .sffr-lb-hero {
+    background:
+    radial-gradient(circle at 88% 15%, rgba(242,182,61,.22) 0 95px, transparent 96px),
+    radial-gradient(circle at 78% 82%, rgba(255,255,255,.09) 0 145px, transparent 146px),
+    linear-gradient(135deg, var(--purple-dark), var(--purple));
+    color: #fff;
+    padding: clamp(52px, 8vw, 96px) 20px;
+    }
+    .sffr-lb-hero-inner,
+    .sffr-lb-section {
+    margin: 0 auto;
+    max-width: 1160px;
+    }
+    .sffr-lb-hero-inner {
+    display: grid;
+    gap: 42px;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    }
+    .sffr-lb-kicker {
+    color: #f8d67e;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+    }
+    .sffr-lb-hero h1 {
+    font-size: clamp(42px, 7vw, 72px);
+    letter-spacing: -.04em;
+    line-height: 1.02;
+    margin: 0 0 20px;
+    }
+    .sffr-lb-hero-copy {
+    color: rgba(255,255,255,.84);
+    font-size: clamp(17px, 2vw, 21px);
+    margin: 0;
+    max-width: 760px;
+    }
+    .sffr-lb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 28px;
+    }
+    .sffr-lb-button {
+    background: #fff;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    color: var(--purple-dark) !important;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 18px;
+    text-decoration: none;
+    }
+    .sffr-lb-button-secondary {
+    background: transparent;
+    color: #fff !important;
+    }
+    .sffr-lb-hero-card {
+    align-self: end;
+    background: rgba(255,255,255,.11);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    padding: 25px;
+    }
+    .sffr-lb-hero-card strong {
+    color: #fff;
+    display: block;
+    font-size: 48px;
+    letter-spacing: -.04em;
+    line-height: 1;
+    }
+    .sffr-lb-hero-card span {
+    color: rgba(255,255,255,.78);
+    display: block;
+    font-size: 15px;
+    margin-top: 10px;
+    }
+    .sffr-lb-scorebar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    }
+    .sffr-lb-scorebar-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 auto;
+    max-width: 1160px;
+    }
+    .sffr-lb-score {
+    align-items: center;
+    border-right: 1px solid var(--line);
+    display: flex;
+    gap: 13px;
+    justify-content: center;
+    padding: 23px 16px;
+    }
+    .sffr-lb-score:last-child {
+    border-right: 0;
+    }
+    .sffr-lb-score strong {
+    align-items: center;
+    background: var(--purple-soft);
+    border-radius: 50%;
+    color: var(--purple);
+    display: flex;
+    flex: 0 0 auto;
+    font-size: 19px;
+    height: 44px;
+    justify-content: center;
+    width: 44px;
+    }
+    .sffr-lb-score span {
+    color: var(--muted);
+    font-size: 13px;
+    }
+    .sffr-lb-score b {
+    color: var(--ink);
+    display: block;
+    font-size: 16px;
+    }
+    .sffr-lb-section {
+    padding: clamp(54px, 8vw, 88px) 20px;
+    }
+    .sffr-lb-heading {
+    margin-bottom: 32px;
+    max-width: 800px;
+    }
+    .sffr-lb-heading h2 {
+    color: var(--purple-dark);
+    font-size: clamp(31px, 5vw, 47px);
+    letter-spacing: -.03em;
+    line-height: 1.12;
+    margin: 0 0 13px;
+    }
+    .sffr-lb-heading p {
+    color: var(--muted);
+    font-size: 18px;
+    margin: 0;
+    }
+    .sffr-lb-board {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(45,29,73,.1);
+    overflow: hidden;
+    }
+    .sffr-lb-board-header {
+    align-items: center;
+    background: var(--purple-soft);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    padding: 18px 22px;
+    }
+    .sffr-lb-live {
+    align-items: center;
+    color: var(--green);
+    display: flex;
+    font-size: 14px;
+    font-weight: 700;
+    gap: 8px;
+    }
+    .sffr-lb-live::before {
+    background: var(--green);
+    border-radius: 50%;
+    content: "";
+    height: 9px;
+    width: 9px;
+    }
+    .sffr-lb-board-header a {
+    font-size: 13px;
+    font-weight: 700;
+    }
+    .sffr-lb-frame-wrap {
+    background: #fff;
+    min-height: 940px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    }
+    .sffr-lb-frame {
+    border: 0;
+    display: block;
+    height: 1050px;
+    min-width: 760px;
+    width: 100%;
+    }
+    .sffr-lb-mobile-note {
+    background: #fff8e7;
+    border-top: 1px solid #f0dba8;
+    color: #6d5424;
+    display: none;
+    font-size: 13px;
+    padding: 14px 18px;
+    }
+    .sffr-lb-awards-wrap {
+    background: var(--purple-soft);
+    }
+    .sffr-lb-awards {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sffr-lb-award {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 26px;
+    }
+    .sffr-lb-award-mark {
+    align-items: center;
+    background: var(--purple);
+    border-radius: 12px;
+    color: #fff;
+    display: flex;
+    font-size: 20px;
+    font-weight: 700;
+    height: 48px;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 48px;
+    }
+    .sffr-lb-award:nth-child(2) .sffr-lb-award-mark {
+    background: var(--coral);
+    }
+    .sffr-lb-award:nth-child(3) .sffr-lb-award-mark {
+    background: var(--green);
+    }
+    .sffr-lb-award h3 {
+    color: var(--purple-dark);
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    }
+    .sffr-lb-award p {
+    color: var(--muted);
+    margin: 0;
+    }
+    .sffr-lb-steps {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 34px;
+    }
+    .sffr-lb-step {
+    border-top: 3px solid var(--purple);
+    padding-top: 19px;
+    }
+    .sffr-lb-step-number {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    }
+    .sffr-lb-step h3 {
+    color: var(--purple-dark);
+    font-size: 21px;
+    margin: 8px 0 7px;
+    }
+    .sffr-lb-step p {
+    color: var(--muted);
+    margin: 0;
+    }
+    .sffr-lb-help {
+    align-items: center;
+    background: var(--purple-dark);
+    border-radius: 20px;
+    color: #fff;
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    margin-top: 50px;
+    padding: 31px;
+    }
+    .sffr-lb-help h2 {
+    color: #fff;
+    font-size: 26px;
+    margin: 0 0 7px;
+    }
+    .sffr-lb-help p {
+    color: rgba(255,255,255,.76);
+    margin: 0;
+    }
+    .sffr-lb-help-links {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 9px;
+    }
+    .sffr-lb-help-link {
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 999px;
+    color: #fff !important;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    text-decoration: none;
+    }
+    .sffr-lb-help-link:first-child {
+    background: #fff;
+    color: var(--purple-dark) !important;
+    }
+    @media (max-width: 820px) {
+    .sffr-lb-hero-inner {
+    grid-template-columns: 1fr;
+    }
+    .sffr-lb-hero-card {
+    max-width: 310px;
+    }
+    .sffr-lb-scorebar-inner {
+    grid-template-columns: repeat(2, 1fr);
+    }
+    .sffr-lb-score:nth-child(2) {
+    border-right: 0;
+    }
+    .sffr-lb-score:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+    }
+    .sffr-lb-awards,
+    .sffr-lb-steps {
+    grid-template-columns: 1fr;
+    }
+    .sffr-lb-mobile-note {
+    display: block;
+    }
+    .sffr-lb-help {
+    align-items: flex-start;
+    flex-direction: column;
+    }
+    }
+    @media (max-width: 520px) {
+    .sffr-lb-board-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    }
+    .sffr-lb-frame-wrap {
+    min-height: 760px;
+    }
+    .sffr-lb-frame {
+    height: 900px;
+    }
+    }
+</style>
+<main class="sffr-leaderboard">
+<header class="sffr-lb-hero">
+<div class="sffr-lb-hero-inner">
+<div>
+<p class="sffr-lb-kicker">San Francisco FrontRunners</p>
+<h1>2026 Race Circuit Leaderboard</h1>
+<p class="sffr-lb-hero-copy">Follow official Race Circuit results, celebrate every finish and track progress toward end-of-year recognition.</p>
+<div class="sffr-lb-actions">
+<a class="sffr-lb-button" href="https://forms.gle/ggaMiBWmH9n9RSVi8" target="_blank" rel="noopener">Submit a completed race</a>
+<a class="sffr-lb-button sffr-lb-button-secondary" href="https://sffr.org/content.aspx?page_id=22&amp;club_id=801899&amp;module_id=782904">View the race calendar</a>
+</div>
+</div>
+<aside class="sffr-lb-hero-card">
+<strong>6</strong>
+<span>points earns Race Circuit Finisher status. Every official circuit finish gets you closer.</span>
+</aside>
+</div>
+</header>
+<section class="sffr-lb-scorebar" aria-label="Race Circuit points">
+<div class="sffr-lb-scorebar-inner">
+<div class="sffr-lb-score"><strong>1</strong><span><b>5K</b>point</span></div>
+<div class="sffr-lb-score"><strong>2</strong><span><b>10K</b>points</span></div>
+<div class="sffr-lb-score"><strong>4</strong><span><b>Half Marathon</b>points</span></div>
+<div class="sffr-lb-score"><strong>8</strong><span><b>Full Marathon</b>points</span></div>
+</div>
+</section>
+<section class="sffr-lb-section">
+<div class="sffr-lb-heading">
+<p class="sffr-lb-kicker">Current standings</p>
+<h2>See how the club is moving</h2>
+<p>The leaderboard is updated from submitted race results. Scroll horizontally inside the table if additional race columns extend beyond the page.</p>
+</div>
+<div class="sffr-lb-board">
+<div class="sffr-lb-board-header">
+<span class="sffr-lb-live">Live Race Circuit data</span>
+<a href="https://docs.google.com/spreadsheets/d/1vx64LgGD-Gvks2Ih9Hn-tx_Z4qKdvgPpMs-4O68ILFU/edit?usp=sharing" target="_blank" rel="noopener">Open the full spreadsheet</a>
+</div>
+<div class="sffr-lb-frame-wrap">
+<iframe class="sffr-lb-frame" src="https://docs.google.com/spreadsheets/d/1vx64LgGD-Gvks2Ih9Hn-tx_Z4qKdvgPpMs-4O68ILFU/gviz/tq?tqx=out:html&amp;sheet=Race%20Circuit%20Leaderboard" title="2026 SFFR Race Circuit Leaderboard" loading="lazy">
+</iframe>
+</div>
+<div class="sffr-lb-mobile-note">On a smaller screen, you may find it easier to use “Open the full spreadsheet” above and rotate your phone horizontally.</div>
+</div>
+</section>
+<section class="sffr-lb-awards-wrap">
+<div class="sffr-lb-section">
+<div class="sffr-lb-heading">
+<p class="sffr-lb-kicker">Recognition</p>
+<h2>More than a ranking</h2>
+<p>The leaderboard is designed to encourage healthy goals, friendly competition and collective celebration.</p>
+</div>
+<div class="sffr-lb-awards">
+<article class="sffr-lb-award">
+<div class="sffr-lb-award-mark">6</div>
+<h3>Race Circuit Finisher</h3>
+<p>Earn at least six points. The first 24 finishers qualify for a $25 gift card presented at the End of Year Party.</p>
+</article>
+<article class="sffr-lb-award">
+<div class="sffr-lb-award-mark">P</div>
+<h3>Most Points</h3>
+<p>The member earning the greatest number of Race Circuit points receives Runner of the Year recognition and a $200 gift card.</p>
+</article>
+<article class="sffr-lb-award">
+<div class="sffr-lb-award-mark">R</div>
+<h3>Most Races</h3>
+<p>A second Runner of the Year recognition and $200 gift card goes to the member completing the greatest number of circuit races.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="sffr-lb-section">
+<div class="sffr-lb-heading">
+<p class="sffr-lb-kicker">How to participate</p>
+<h2>Race, report, repeat</h2>
+<p>All active SFFR members who have paid their 2026 dues are eligible.</p>
+</div>
+<div class="sffr-lb-steps">
+<article class="sffr-lb-step">
+<span class="sffr-lb-step-number">Step 1</span>
+<h3>Complete an eligible race</h3>
+<p>Choose an event from the official Race Circuit Calendar or another qualifying California FrontRunner event.</p>
+</article>
+<article class="sffr-lb-step">
+<span class="sffr-lb-step-number">Step 2</span>
+<h3>Submit your result</h3>
+<p>Complete the Race Completion Form after each event and include the requested event details and finish time.</p>
+</article>
+<article class="sffr-lb-step">
+<span class="sffr-lb-step-number">Step 3</span>
+<h3>Watch your points grow</h3>
+<p>Return to the leaderboard after submissions are processed and celebrate your progress with the club.</p>
+</article>
+</div>
+<div class="sffr-lb-help">
+<div>
+<h2>Questions about a race or missing result?</h2>
+<p>Review the rules and FAQs, or contact the SFFR Team Captain at teamcaptain@sffr.org.</p>
+</div>
+<div class="sffr-lb-help-links">
+<a class="sffr-lb-help-link" href="mailto:teamcaptain@sffr.org">Email the Team Captain</a>
+<a class="sffr-lb-help-link" href="https://sffr.org/content.aspx?page_id=22&amp;club_id=801899&amp;module_id=782913">Read the FAQs</a>
+<a class="sffr-lb-help-link" href="https://docs.google.com/document/d/10jGNN3FVwH6erbwmbZ3ANRacMtMn9uT_ZEpHGLPUAXc/edit?usp=drivesdk" target="_blank" rel="noopener">View the rules</a>
+</div>
+</div>
+</section>
+</main>
