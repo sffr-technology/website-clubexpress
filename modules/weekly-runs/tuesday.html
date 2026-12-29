@@ -517,12 +517,43 @@
     transition: none;
     }
     }
+    .tuesday-weather-notice {
+    max-width: 920px;
+    margin: 30px auto 0;
+    padding: 25px;
+    border: 2px solid #d94f91;
+    border-radius: 20px;
+    background: #fff7fb;
+    box-shadow: 0 10px 28px rgba(87, 38, 75, .1);
+    text-align: left;
+    }
+    .tuesday-weather-label {
+    display: inline-block;
+    margin-bottom: 9px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #d94f91;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    }
+    .tuesday-weather-notice h2 {
+    margin: 0 0 9px;
+    color: var(--purple);
+    font-size: clamp(24px, 4vw, 31px);
+    line-height: 1.2;
+    }
+    .tuesday-weather-notice p {
+    max-width: none;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+    }
 </style>
 <div class="tuesday-page">
-    <aside aria-label="Weather cancellation" style="background: #fff3d6; color: #632d08; border-left: 6px solid #bc4a09; padding: 18px 20px; text-align: center; font-size: 17px; line-height: 1.5;">
-        <strong style="display: block; font-size: 21px;">Tuesday, December 29, 2026 · Run/Walk Canceled</strong>
-        The 6:30 PM run/walk is canceled due to rain and high winds in San Francisco. Stay safe, FrontRunners!
-    </aside>
     <header class="tuesday-hero">
         <div class="tuesday-container">
             <p class="tuesday-eyebrow">Weekly Run/Walk</p>
@@ -533,6 +564,11 @@
             <div class="tuesday-hero-photo">
                 <img src="https://images.clubexpress.com/801899/graphics/1-6-26_Tuesday_Run_276371192_200801062.jpeg" alt="San Francisco FrontRunners at the Tuesday evening run/walk">
             </div>
+            <aside class="tuesday-weather-notice" aria-labelledby="tuesday-weather-heading">
+                <span class="tuesday-weather-label">Weather update</span>
+                <h2 id="tuesday-weather-heading">No Tuesday evening run/walk on December 29</h2>
+                <p>We’ve canceled the 6:30 PM run/walk due to rain and high winds in San Francisco. Stay safe, FrontRunners!</p>
+            </aside>
         </div>
     </header>
     <main>
