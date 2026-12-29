@@ -1,85 +1,109 @@
-<!-- SFFR New Year's Day Run 2027 | ClubExpress custom HTML -->
+<!-- SFFR New Year’s Day Run 2027 | ClubExpress custom HTML -->
 <style>
-    .sffr-ny27, .sffr-ny27 * {box-sizing:border-box}
-    .sffr-ny27 {font-family:Arial,Helvetica,sans-serif;color:#212641;background:#f6f5fc;line-height:1.55}
-    .sffr-ny27 a:focus-visible {outline:3px solid #ffbe4f;outline-offset:4px}
-    .sffr-ny27-hero {background:linear-gradient(125deg,#192545,#453075 64%,#853e70);padding:clamp(36px,6vw,78px) 6%}
-    .sffr-ny27-inner {max-width:1060px;margin:0 auto;display:grid;align-items:center;grid-template-columns:1.45fr 1fr;gap:6%}
-    .sffr-ny27 .sffr-ny27-label {color:#ffda91;font-size:14px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;margin:0 0 16px}
-    .sffr-ny27 h1 {text-wrap:balance;font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.045em;color:white;line-height:1.04;margin:0}
-    .sffr-ny27 .sffr-ny27-copy {color:#fff;font-size:clamp(18px,2vw,21px);max-width:490px;margin:20px 0 26px}
-    .sffr-ny27 a.sffr-ny27-button {display:inline-block;border-radius:40px;padding:13px 23px;background:#ffda91;color:#231a41!important;text-decoration:none!important;font-weight:800;font-size:16px}
-    .sffr-ny27 a.sffr-ny27-button:hover {background:#fff0c6}
-    .sffr-ny27-card {border-radius:24px;overflow:hidden;background:#fff;text-align:center;box-shadow:0 18px 44px #140d353d;padding-bottom:24px}
-    .sffr-ny27-sky {height:128px;position:relative;overflow:hidden;background:radial-gradient(circle at 68% 64%,#fff5bd 0 32px,transparent 33px),linear-gradient(#efa2a4,#ffddad 80%,#658aab 80%,#375979)}
-    .sffr-ny27-sky span {position:absolute;bottom:13px;width:17px;height:93px;left:20%;border-inline:5px solid #a6332d;background:repeating-linear-gradient(#a6332d 0 5px,transparent 5px 21px)}
-    .sffr-ny27-sky span+span {left:auto;right:20%}
-    .sffr-ny27-sky:before {content:"";position:absolute;left:22%;right:22%;bottom:38px;height:62px;background:#a6332d;clip-path:polygon(0 0,10% 23%,20% 40%,30% 52%,40% 59%,50% 61%,60% 59%,70% 52%,80% 40%,90% 23%,100% 0,100% 7%,90% 30%,80% 47%,70% 59%,60% 66%,50% 68%,40% 66%,30% 59%,20% 47%,10% 30%,0 7%)}
-    .sffr-ny27-sky:after {content:"";position:absolute;left:0;right:0;bottom:32px;height:6px;background:#a6332d}
-    .sffr-ny27-card .sffr-ny27-date {margin:22px 10px 0;color:#86314a;font-weight:bold;font-size:17px}
-    .sffr-ny27-card strong {display:block;font-size:clamp(36px,4vw,48px);line-height:1.25;color:#302354;letter-spacing:-.04em}
-    .sffr-ny27-card a,.sffr-ny27-card a:visited {display:inline-block;margin:10px 14px 0;color:#4b2e83;font-size:17px;font-weight:bold;text-decoration:underline}
-    .sffr-ny27-plan {padding:clamp(26px,4vw,50px) 6%}
-    .sffr-ny27-plan .sffr-ny27-inner {grid-template-columns:1fr 1fr;align-items:start}
-    .sffr-ny27-plan h2 {font-size:24px;line-height:1.25;margin:0 0 8px;color:#40276f}
-    .sffr-ny27-plan p {margin:0;font-size:17px;color:#383b52}
-    @media(max-width:760px){
-        .sffr-ny27 .sffr-ny27-inner {grid-template-columns:1fr;gap:28px}
-        .sffr-ny27-card {width:100%;max-width:420px;justify-self:center}
+    .sffr-ny27,.sffr-ny27 *{box-sizing:border-box}
+    .sffr-ny27{--ink:#342a27;--muted:#6d625d;--plum:#512d4f;--plum-dark:#382038;--pumpkin:#bd512b;--pumpkin-dark:#91391d;--sage:#356b52;--cream:#fff9ee;--cream-deep:#f8ecd6;--gold:#e6a93c;--line:#ead9c4;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65;overflow:hidden}
+    .sffr-ny27 a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .sffr-ny27-inner,.sffr-ny27-section{margin:0 auto;max-width:1120px}
+    .sffr-ny27-hero{background:radial-gradient(circle at 8% 12%,rgba(255,213,132,.17) 0 105px,transparent 106px),linear-gradient(135deg,var(--plum-dark),var(--plum) 54%,#754039);color:#fff;padding:clamp(58px,8vw,94px) 22px;position:relative}
+    .sffr-ny27-hero-grid{align-items:center;display:grid;gap:clamp(38px,7vw,76px);grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}
+    .sffr-ny27-eyebrow,.sffr-ny27-label{color:#f3c96f;font-size:13px;font-weight:800;letter-spacing:.15em;margin:0 0 15px;text-transform:uppercase}
+    .sffr-ny27-hero h1{text-wrap:balance;color:#fff;font-size:clamp(40px,6.3vw,66px);letter-spacing:-.05em;line-height:1;margin:0 0 21px;max-width:670px}
+    .sffr-ny27-hero-copy{color:rgba(255,255,255,.84);font-size:clamp(18px,2vw,21px);margin:0;max-width:660px}
+    .sffr-ny27-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:29px}
+    .sffr-ny27-button{background:var(--pumpkin);border:2px solid var(--pumpkin);border-radius:999px;color:#fff!important;display:inline-flex;font-size:14px;font-weight:800;justify-content:center;padding:11px 19px;text-decoration:none!important}
+    .sffr-ny27-button-alt{background:transparent;border-color:rgba(255,255,255,.7);color:#fff!important}
+    .sffr-ny27-visual{display:grid;gap:17px}
+    .sffr-ny27-photo{background:#fff;border: 1px solid rgba(255, 255, 255, .34);border-radius: 24px;box-shadow: 0 26px 60px rgba(22, 10, 46, .34);margin:0;overflow: hidden;transform:rotate(-1deg)}
+    .sffr-ny27-photo a{display:block;text-decoration:none!important}
+    .sffr-ny27-photo img{aspect-ratio: auto;display:block;height: auto;object-fit: contain;width:100%;
+        max-height: none;
+        min-height: 0;
     }
-    .sffr-ny27-route {padding:0 6% 48px}
-    .sffr-ny27-route-card {max-width:1060px;margin:0 auto;background:#fff;border:1px solid #e1ddef;border-radius:18px;overflow:hidden;box-shadow:0 9px 25px rgba(48,35,84,.08)}
-    .sffr-ny27-route-card>a,.sffr-ny27-route-card img {display:block;width:100%;height:auto}
-    .sffr-ny27-route-content {padding:clamp(16px,3vw,26px)}
-    .sffr-ny27-route-content h2 {color:#40276f;font-size:24px;line-height:1.25;margin:0 0 8px}
-    .sffr-ny27-route-content p {color:#383b52;font-size:16px;margin:0 0 10px}
-    .sffr-ny27-route-content a,.sffr-ny27-route-content summary {color:#4b2e83;font-weight:700;font-size:16px}
-    .sffr-ny27-route-content summary {cursor:pointer;margin:16px 0 8px}
-    .sffr-ny27-route-content iframe {display:block;border:0;width:100%;height:min(600px,75vh)}
+    .sffr-ny27-photo figcaption{background:#fff;color:var(--muted);font-size:12px;padding:10px 14px;text-align:center}
+    .sffr-ny27-section{padding:clamp(58px,8vw,88px) 22px}
+    .sffr-ny27-heading{margin-bottom:29px;max-width:790px}
+    .sffr-ny27-heading h2{color:var(--plum-dark);font-size:clamp(32px,5vw,47px);letter-spacing:-.04em;line-height:1.08;margin:0 0 12px}
+    .sffr-ny27-heading p{color:var(--muted);font-size:17px;margin:0}
+    .sffr-ny27-plan{display:grid;gap:17px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sffr-ny27-plan-card{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 9px 25px rgba(81,45,79,.06);padding:25px}
+    .sffr-ny27-plan-icon{align-items:center;background:var(--cream-deep);border-radius:14px;display:flex;font-size:25px;height:50px;justify-content:center;margin-bottom:20px;width:50px}
+    .sffr-ny27-plan-card:nth-child(2) .sffr-ny27-plan-icon{background:#fbe4d7}
+    .sffr-ny27-plan-card:nth-child(3) .sffr-ny27-plan-icon{background:#e8f2ec}
+    .sffr-ny27-plan-card h3{color:var(--plum-dark);font-size:22px;line-height:1.2;margin:0 0 8px}
+    .sffr-ny27-plan-card p{color:var(--muted);font-size:14px;margin:0}
+    .sffr-ny27-routes-wrap{background:var(--cream-deep);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+    .sffr-ny27-routes{padding:clamp(58px,8vw,88px) 22px}
+    .sffr-ny27-route-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 9px 25px rgba(81,45,79,.07);overflow:hidden}
+    .sffr-ny27-route-card>a{display:block;text-decoration:none!important}
+    .sffr-ny27-route-card img{display:block;width:100%;height:auto}
+    .sffr-ny27-route-card summary{cursor:pointer;color:var(--pumpkin-dark);font-weight:700;margin:16px 0 8px}
+    .sffr-ny27-route-card iframe{border:0;width:100%;height:600px;display:block;margin-top:10px}
+    .sffr-ny27-route-content{padding:23px}
+    .sffr-ny27-route-card:nth-child(2) .sffr-ny27-route-tag{color:var(--sage)}
+    .sffr-ny27-route-card h3{color:var(--plum-dark);font-size:23px;line-height:1.2;margin:0 0 8px}
+    .sffr-ny27-route-card p{color:var(--muted);font-size:14px;margin:0}
+    .sffr-ny27-footer{background:var(--plum-dark);color:rgba(255,255,255,.72);padding:24px 22px;text-align:center}
+    .sffr-ny27-footer p{margin:0}
+    @media(hover:hover){.sffr-ny27-button,.sffr-ny27-plan-card,.sffr-ny27-route-card,.sffr-ny27-photo{transition:box-shadow .2s ease,transform .2s ease}.sffr-ny27-button:hover{transform:translateY(-1px)}.sffr-ny27-plan-card:hover,.sffr-ny27-route-card:hover{box-shadow:0 14px 32px rgba(81,45,79,.11);transform:translateY(-2px)}.sffr-ny27-photo:hover{transform:rotate(0)}}
+    @media(max-width:800px){.sffr-ny27-hero-grid{grid-template-columns:1fr}.sffr-ny27-visual{max-width:560px}.sffr-ny27-photo{transform:none}.sffr-ny27-plan{grid-template-columns:1fr}}
+    @media(max-width:520px){.sffr-ny27-hero{padding:48px 18px}.sffr-ny27-section,.sffr-ny27-routes{padding-left:18px;padding-right:18px}.sffr-ny27-actions{align-items:stretch;flex-direction:column}.sffr-ny27-button{width:100%}.sffr-ny27-plan-card,.sffr-ny27-route-content{padding:22px}}
+    @media(prefers-reduced-motion:reduce){.sffr-ny27-button,.sffr-ny27-plan-card,.sffr-ny27-route-card,.sffr-ny27-photo{transition:none}}
 </style>
+
 <div class="sffr-ny27">
     <section class="sffr-ny27-hero">
-        <div class="sffr-ny27-inner">
+        <div class="sffr-ny27-inner sffr-ny27-hero-grid">
             <div>
-                <p class="sffr-ny27-label">San Francisco FrontRunners</p>
-                <h1>New Year’s Day Run</h1>
-                <p class="sffr-ny27-copy">Start 2027 with a run across the Golden Gate Bridge and back. Walkers and runners of all paces are welcome!</p>
-                <a class="sffr-ny27-button" href="https://maps.app.goo.gl/DxXeP5CscqNG9Vdr7" target="_blank" rel="noopener">Get directions</a>
+                <p class="sffr-ny27-eyebrow">Friday, January 1, 2027 · 10:00 AM</p>
+                <h1>SFFR<br>New&nbsp;Year’s<br>Day Run</h1>
+                <p class="sffr-ny27-hero-copy">Start 2027 with San Francisco FrontRunners! Meet us at the Battery East parking lot for a run or walk across the Golden Gate Bridge and back.</p>
+                <div class="sffr-ny27-actions">
+                    <a class="sffr-ny27-button" href="https://maps.app.goo.gl/DxXeP5CscqNG9Vdr7" target="_blank" rel="noopener">Get directions</a>
+                    <a class="sffr-ny27-button sffr-ny27-button-alt" href="#ny27-plan">See the plan</a>
+                </div>
             </div>
-            <aside class="sffr-ny27-card" aria-label="Run date, time and meeting point">
-                <div class="sffr-ny27-sky" aria-hidden="true"><span></span><span></span></div>
-                <p class="sffr-ny27-date">Friday, January 1, 2027</p>
-                <strong>10:00 AM</strong>
-                <a href="https://maps.app.goo.gl/DxXeP5CscqNG9Vdr7" target="_blank" rel="noopener">Battery East Parking Lot</a>
-            </aside>
-        </div>
-    </section>
-    <section class="sffr-ny27-plan" aria-label="Run details">
-        <div class="sffr-ny27-inner">
-            <div>
-                <h2>Where to meet</h2>
-                <p>Look for the group in the Battery East parking lot at 957 Lincoln Blvd, on the San Francisco side of the Golden Gate Bridge.</p>
-            </div>
-            <div>
-                <h2>Across the bridge and back</h2>
-                <p>Head north across the bridge toward Marin, then turn around and return to Battery East. For a shorter run or walk, turn back whenever you’re ready.</p>
+            <div class="sffr-ny27-visual">
+                <figure class="sffr-ny27-photo">
+                    <a href="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/turkey-trot-2026-group.jpeg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/turkey-trot-2026-group.jpeg" width="2048" height="1044" alt="FrontRunners and their dogs with the club banner at McLaren Lodge"></a>
+                    <figcaption>Turkey Trot 2026</figcaption>
+                </figure>
             </div>
         </div>
     </section>
-    <section class="sffr-ny27-route" aria-labelledby="sffr-ny27-route-title">
-        <div class="sffr-ny27-route-card">
-            <a href="https://www.strava.com/routes/3573122331547343302" target="_blank" rel="noopener">
-                <img src="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/DWWN4GSS5IP6F5OBYA7Z224H5TEAYI2C3T432WJPZUMTYBHJJTJTGIGYSC2OQX4XG3WL6AUQC4ANTPJPNWBSTNPCLI2BW5SZ4PE3VG3RLBHICHDSRY54CGSBLFMZ2TMZC3E5IMJBZNX2YL55LGIJWEXD4HRRJXCPNOJA2PLUD7TJIOQXDI24VCT2R7JXUJTWJE======" width="1200" height="630" loading="lazy" alt="Open the New Year’s Day route on Strava, from Battery East across the Golden Gate Bridge and back">
-            </a>
-            <div class="sffr-ny27-route-content">
-                <h2 id="sffr-ny27-route-title">Golden Gate Bridge route</h2>
+
+    <section class="sffr-ny27-section" id="ny27-plan">
+        <div class="sffr-ny27-heading">
+            <h2>The morning plan</h2>
+            <p>Runners and walkers of all paces are welcome.</p>
+        </div>
+        <div class="sffr-ny27-plan">
+            <article class="sffr-ny27-plan-card"><span class="sffr-ny27-plan-icon" aria-hidden="true">📍</span><h3>Meet at 10:00 AM</h3><p>Meet at the Battery East parking lot on the San Francisco side of the Golden Gate Bridge.</p><p><a href="https://maps.app.goo.gl/DxXeP5CscqNG9Vdr7" target="_blank" rel="noopener">957 Lincoln Blvd, San Francisco, CA</a></p></article>
+            <article class="sffr-ny27-plan-card"><span class="sffr-ny27-plan-icon" aria-hidden="true">🏃</span><h3>Run 3.8 miles</h3><p>Head north across the Golden Gate Bridge toward Marin, then turn around and return to Battery East.</p></article>
+            <article class="sffr-ny27-plan-card"><span class="sffr-ny27-plan-icon" aria-hidden="true">👟</span><h3>Choose a shorter route</h3><p>For a shorter run or walk, turn back at any point on the bridge and follow the same path back to the parking lot.</p></article>
+        </div>
+    </section>
+
+    <section class="sffr-ny27-routes-wrap">
+        <div class="sffr-ny27-inner sffr-ny27-routes">
+            <div class="sffr-ny27-heading">
+                <h2>The Golden Gate Bridge route</h2>
                 <p>3.8 miles round trip · 269 ft of elevation gain</p>
-                <p><a href="https://www.strava.com/routes/3573122331547343302" target="_blank" rel="noopener">Open the route on Strava</a></p>
-                <details>
-                    <summary>Explore the map and watch the 3D Flyover</summary>
-                    <iframe src="https://strava-embeds.com/route/3573122331547343302" title="Interactive map and 3D Flyover of the SFFR New Year’s Day Run" loading="lazy" allowfullscreen></iframe>
-                </details>
             </div>
+            <article class="sffr-ny27-route-card">
+                <a href="https://www.strava.com/routes/3573122331547343302" target="_blank" rel="noopener">
+                    <img src="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/DWWN4GSS5IP6F5OBYA7Z224H5TEAYI2C3T432WJPZUMTYBHJJTJTGIGYSC2OQX4XG3WL6AUQC4ANTPJPNWBSTNPCLI2BW5SZ4PE3VG3RLBHICHDSRY54CGSBLFMZ2TMZC3E5IMJBZNX2YL55LGIJWEXD4HRRJXCPNOJA2PLUD7TJIOQXDI24VCT2R7JXUJTWJE======" width="1200" height="630" loading="lazy" alt="Map of the 3.8-mile SFFR New Year’s Day Run across the Golden Gate Bridge. Open the route on Strava.">
+                </a>
+                <div class="sffr-ny27-route-content">
+                    <h3>SFFR New Year’s Day Run · 3.8 miles</h3>
+                    <p><a href="https://www.strava.com/routes/3573122331547343302" target="_blank" rel="noopener">Open the route on Strava</a></p>
+                    <details>
+                        <summary>Explore the map and watch the 3D Flyover</summary>
+                        <iframe src="https://strava-embeds.com/route/3573122331547343302" title="Interactive map and 3D Flyover of the SFFR New Year’s Day Run" loading="lazy" allowfullscreen></iframe>
+                    </details>
+                </div>
+            </article>
         </div>
     </section>
+
+    <footer class="sffr-ny27-footer"><p>All faces. All paces. All are welcome.</p></footer>
 </div>
