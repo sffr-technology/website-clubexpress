@@ -33,6 +33,10 @@
     .sffr-ny27-plan-card:nth-child(3) .sffr-ny27-plan-icon{background:#dcf4ff}
     .sffr-ny27-plan-card h3{color:var(--navy);font-size:22px;line-height:1.2;margin:0 0 8px}
     .sffr-ny27-plan-card p{color:var(--muted);font-size:14px;margin:0}
+    .sffr-ny27-breakfast{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;margin-top:17px}
+    .sffr-ny27-breakfast img{display:block;width:100%;height:auto;border-radius:14px}
+    .sffr-ny27-breakfast p+p{margin-top:8px}
+    @media(max-width:600px){.sffr-ny27-breakfast{grid-template-columns:1fr;gap:16px}.sffr-ny27-breakfast>a{width:140px;max-width:100%}}
     .sffr-ny27-routes-wrap{background:var(--ice);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
     .sffr-ny27-routes{padding:clamp(58px,8vw,88px) 22px}
     .sffr-ny27-route-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 9px 25px rgba(10,60,112,.07);overflow:hidden}
@@ -83,6 +87,14 @@
             <article class="sffr-ny27-plan-card"><span class="sffr-ny27-plan-icon" aria-hidden="true">🏃</span><h3>Run 3.8 miles</h3><p>Head north across the Golden Gate Bridge toward Marin, then turn around and return to Battery East.</p></article>
             <article class="sffr-ny27-plan-card"><span class="sffr-ny27-plan-icon" aria-hidden="true">👟</span><h3>Choose a shorter route</h3><p>For a shorter run or walk, turn back at any point on the bridge and follow the same path back to the parking lot.</p></article>
         </div>
+        <article class="sffr-ny27-plan-card sffr-ny27-breakfast">
+            <a href="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/round-house-cafe.webp" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/sffr-technology/website-clubexpress/main/assets/social/round-house-cafe.webp" width="326" height="312" loading="lazy" alt="Round House Cafe at Golden Gate Bridge Plaza"></a>
+            <div>
+                <h3>Breakfast at Round House Cafe</h3>
+                <p>After the run, join us for breakfast at Round House Cafe. It’s a short walk from the Battery East parking lot.</p>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Round+House+Cafe%2C+Golden+Gate+Bridge+Plaza%2C+Golden+Gate+Brg%2C+San+Francisco%2C+CA+94129" target="_blank" rel="noopener">Golden Gate Bridge Plaza, Golden Gate Brg, San Francisco, CA 94129</a></p>
+            </div>
+        </article>
     </section>
 
     <section class="sffr-ny27-routes-wrap">
