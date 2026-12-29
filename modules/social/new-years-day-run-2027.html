@@ -1,19 +1,21 @@
 <!-- SFFR New Year’s Day Run 2027 | ClubExpress custom HTML -->
 <style>
     .sffr-ny27,.sffr-ny27 *{box-sizing:border-box}
-    .sffr-ny27{--ink:#342a27;--muted:#6d625d;--plum:#512d4f;--plum-dark:#382038;--pumpkin:#bd512b;--pumpkin-dark:#91391d;--sage:#356b52;--cream:#fff9ee;--cream-deep:#f8ecd6;--gold:#e6a93c;--line:#ead9c4;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65;overflow:hidden}
-    .sffr-ny27 a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .sffr-ny27{--ink:#142e49;--muted:#445d74;--ocean:#11467d;--navy:#082443;--royal-blue:#1262cb;--link-blue:#074f9e;--marine:#10648b;--mist:#f4f9ff;--ice:#deefff;--focus-blue:#1262cb;--line:#c8dff4;background:var(--mist);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65;overflow:hidden}
+    .sffr-ny27-hero{--focus-blue:#ace5ff}
+    .sffr-ny27-plan-card a,.sffr-ny27-route-card a{color:var(--link-blue)}
+    .sffr-ny27 a:focus-visible{outline:3px solid var(--focus-blue);outline-offset:4px}
     .sffr-ny27-inner,.sffr-ny27-section{margin:0 auto;max-width:1120px}
-    .sffr-ny27-hero{background:radial-gradient(circle at 8% 12%,rgba(255,213,132,.17) 0 105px,transparent 106px),linear-gradient(135deg,var(--plum-dark),var(--plum) 54%,#754039);color:#fff;padding:clamp(58px,8vw,94px) 22px;position:relative}
+    .sffr-ny27-hero{background:radial-gradient(circle at 8% 12%,rgba(119,205,255,.12) 0 105px,transparent 106px),linear-gradient(135deg,var(--navy),var(--ocean) 54%,#12689d);color:#fff;padding:clamp(58px,8vw,94px) 22px;position:relative}
     .sffr-ny27-hero-grid{align-items:center;display:grid;gap:clamp(38px,7vw,76px);grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}
-    .sffr-ny27-eyebrow,.sffr-ny27-label{color:#f3c96f;font-size:13px;font-weight:800;letter-spacing:.15em;margin:0 0 15px;text-transform:uppercase}
+    .sffr-ny27-eyebrow,.sffr-ny27-label{color:#ace5ff;font-size:13px;font-weight:800;letter-spacing:.15em;margin:0 0 15px;text-transform:uppercase}
     .sffr-ny27-hero h1{text-wrap:balance;color:#fff;font-size:clamp(40px,6.3vw,66px);letter-spacing:-.05em;line-height:1;margin:0 0 21px;max-width:670px}
     .sffr-ny27-hero-copy{color:rgba(255,255,255,.84);font-size:clamp(18px,2vw,21px);margin:0;max-width:660px}
     .sffr-ny27-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:29px}
-    .sffr-ny27-button{background:var(--pumpkin);border:2px solid var(--pumpkin);border-radius:999px;color:#fff!important;display:inline-flex;font-size:14px;font-weight:800;justify-content:center;padding:11px 19px;text-decoration:none!important}
+    .sffr-ny27-button{background:var(--royal-blue);border:2px solid var(--royal-blue);border-radius:999px;color:#fff!important;display:inline-flex;font-size:14px;font-weight:800;justify-content:center;padding:11px 19px;text-decoration:none!important}
     .sffr-ny27-button-alt{background:transparent;border-color:rgba(255,255,255,.7);color:#fff!important}
     .sffr-ny27-visual{display:grid;gap:17px}
-    .sffr-ny27-photo{background:#fff;border: 1px solid rgba(255, 255, 255, .34);border-radius: 24px;box-shadow: 0 26px 60px rgba(22, 10, 46, .34);margin:0;overflow: hidden;transform:rotate(-1deg)}
+    .sffr-ny27-photo{background:#fff;border: 1px solid rgba(255, 255, 255, .34);border-radius: 24px;box-shadow: 0 26px 60px rgba(3, 22, 52, .34);margin:0;overflow: hidden;transform:rotate(-1deg)}
     .sffr-ny27-photo a{display:block;text-decoration:none!important}
     .sffr-ny27-photo img{aspect-ratio: auto;display:block;height: auto;object-fit: contain;width:100%;
         max-height: none;
@@ -22,29 +24,29 @@
     .sffr-ny27-photo figcaption{background:#fff;color:var(--muted);font-size:12px;padding:10px 14px;text-align:center}
     .sffr-ny27-section{padding:clamp(58px,8vw,88px) 22px}
     .sffr-ny27-heading{margin-bottom:29px;max-width:790px}
-    .sffr-ny27-heading h2{color:var(--plum-dark);font-size:clamp(32px,5vw,47px);letter-spacing:-.04em;line-height:1.08;margin:0 0 12px}
+    .sffr-ny27-heading h2{color:var(--navy);font-size:clamp(32px,5vw,47px);letter-spacing:-.04em;line-height:1.08;margin:0 0 12px}
     .sffr-ny27-heading p{color:var(--muted);font-size:17px;margin:0}
     .sffr-ny27-plan{display:grid;gap:17px;grid-template-columns:repeat(3,minmax(0,1fr))}
-    .sffr-ny27-plan-card{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 9px 25px rgba(81,45,79,.06);padding:25px}
-    .sffr-ny27-plan-icon{align-items:center;background:var(--cream-deep);border-radius:14px;display:flex;font-size:25px;height:50px;justify-content:center;margin-bottom:20px;width:50px}
-    .sffr-ny27-plan-card:nth-child(2) .sffr-ny27-plan-icon{background:#fbe4d7}
-    .sffr-ny27-plan-card:nth-child(3) .sffr-ny27-plan-icon{background:#e8f2ec}
-    .sffr-ny27-plan-card h3{color:var(--plum-dark);font-size:22px;line-height:1.2;margin:0 0 8px}
+    .sffr-ny27-plan-card{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 9px 25px rgba(10,60,112,.06);padding:25px}
+    .sffr-ny27-plan-icon{align-items:center;background:var(--ice);border-radius:14px;display:flex;font-size:25px;height:50px;justify-content:center;margin-bottom:20px;width:50px}
+    .sffr-ny27-plan-card:nth-child(2) .sffr-ny27-plan-icon{background:#d3e6ff}
+    .sffr-ny27-plan-card:nth-child(3) .sffr-ny27-plan-icon{background:#dcf4ff}
+    .sffr-ny27-plan-card h3{color:var(--navy);font-size:22px;line-height:1.2;margin:0 0 8px}
     .sffr-ny27-plan-card p{color:var(--muted);font-size:14px;margin:0}
-    .sffr-ny27-routes-wrap{background:var(--cream-deep);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+    .sffr-ny27-routes-wrap{background:var(--ice);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
     .sffr-ny27-routes{padding:clamp(58px,8vw,88px) 22px}
-    .sffr-ny27-route-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 9px 25px rgba(81,45,79,.07);overflow:hidden}
+    .sffr-ny27-route-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 9px 25px rgba(10,60,112,.07);overflow:hidden}
     .sffr-ny27-route-card>a{display:block;text-decoration:none!important}
     .sffr-ny27-route-card img{display:block;width:100%;height:auto}
-    .sffr-ny27-route-card summary{cursor:pointer;color:var(--pumpkin-dark);font-weight:700;margin:16px 0 8px}
+    .sffr-ny27-route-card summary{cursor:pointer;color:var(--link-blue);font-weight:700;margin:16px 0 8px}
     .sffr-ny27-route-card iframe{border:0;width:100%;height:600px;display:block;margin-top:10px}
     .sffr-ny27-route-content{padding:23px}
-    .sffr-ny27-route-card:nth-child(2) .sffr-ny27-route-tag{color:var(--sage)}
-    .sffr-ny27-route-card h3{color:var(--plum-dark);font-size:23px;line-height:1.2;margin:0 0 8px}
+    .sffr-ny27-route-card:nth-child(2) .sffr-ny27-route-tag{color:var(--marine)}
+    .sffr-ny27-route-card h3{color:var(--navy);font-size:23px;line-height:1.2;margin:0 0 8px}
     .sffr-ny27-route-card p{color:var(--muted);font-size:14px;margin:0}
-    .sffr-ny27-footer{background:var(--plum-dark);color:rgba(255,255,255,.72);padding:24px 22px;text-align:center}
+    .sffr-ny27-footer{background:var(--navy);color:rgba(255,255,255,.72);padding:24px 22px;text-align:center}
     .sffr-ny27-footer p{margin:0}
-    @media(hover:hover){.sffr-ny27-button,.sffr-ny27-plan-card,.sffr-ny27-route-card,.sffr-ny27-photo{transition:box-shadow .2s ease,transform .2s ease}.sffr-ny27-button:hover{transform:translateY(-1px)}.sffr-ny27-plan-card:hover,.sffr-ny27-route-card:hover{box-shadow:0 14px 32px rgba(81,45,79,.11);transform:translateY(-2px)}.sffr-ny27-photo:hover{transform:rotate(0)}}
+    @media(hover:hover){.sffr-ny27-button,.sffr-ny27-plan-card,.sffr-ny27-route-card,.sffr-ny27-photo{transition:box-shadow .2s ease,transform .2s ease}.sffr-ny27-button:hover{transform:translateY(-1px)}.sffr-ny27-plan-card:hover,.sffr-ny27-route-card:hover{box-shadow:0 14px 32px rgba(10,60,112,.11);transform:translateY(-2px)}.sffr-ny27-photo:hover{transform:rotate(0)}}
     @media(max-width:800px){.sffr-ny27-hero-grid{grid-template-columns:1fr}.sffr-ny27-visual{max-width:560px}.sffr-ny27-photo{transform:none}.sffr-ny27-plan{grid-template-columns:1fr}}
     @media(max-width:520px){.sffr-ny27-hero{padding:48px 18px}.sffr-ny27-section,.sffr-ny27-routes{padding-left:18px;padding-right:18px}.sffr-ny27-actions{align-items:stretch;flex-direction:column}.sffr-ny27-button{width:100%}.sffr-ny27-plan-card,.sffr-ny27-route-content{padding:22px}}
     @media(prefers-reduced-motion:reduce){.sffr-ny27-button,.sffr-ny27-plan-card,.sffr-ny27-route-card,.sffr-ny27-photo{transition:none}}
